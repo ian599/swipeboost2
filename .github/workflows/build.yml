@@ -11,9 +11,61 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+      - name: Fixed debug key
+        run: |
+          mkdir -p ~/.android
+          base64 -d > ~/.android/debug.keystore <<'EOF'
+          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
+          EOF
       - name: Write project files
         run: |
-          mkdir -p app/src/main/java/app/swipeboost app/src/main/res/xml app/src/main/res/values app/src/main/res/drawable
+          mkdir -p app app/src/main app/src/main/java/app/swipeboost app/src/main/res/drawable app/src/main/res/values app/src/main/res/xml
 
           cat > settings.gradle.kts <<'EOF'
           pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
@@ -29,6 +81,11 @@ jobs:
           }
           EOF
 
+          cat > gradle.properties <<'EOF'
+          org.gradle.jvmargs=-Xmx2048m
+          android.useAndroidX=true
+          EOF
+
           cat > app/build.gradle.kts <<'EOF'
           plugins {
               id("com.android.application")
@@ -41,8 +98,8 @@ jobs:
                   applicationId = "app.swipeboost"
                   minSdk = 26
                   targetSdk = 34
-                  versionCode = 2
-                  versionName = "2.0"
+                  versionCode = 4
+                  versionName = "4.0"
               }
               compileOptions {
                   sourceCompatibility = JavaVersion.VERSION_17
@@ -50,10 +107,17 @@ jobs:
               }
               kotlinOptions { jvmTarget = "17" }
           }
+          dependencies {
+              implementation("dev.rikka.shizuku:api:13.1.5")
+              implementation("dev.rikka.shizuku:provider:13.1.5")
+          }
           EOF
 
           cat > app/src/main/AndroidManifest.xml <<'EOF'
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+              <queries>
+                  <package android:name="moe.shizuku.privileged.api" />
+              </queries>
               <application
                   android:label="@string/app_name"
                   android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar">
@@ -63,6 +127,14 @@ jobs:
                           <category android:name="android.intent.category.LAUNCHER" />
                       </intent-filter>
                   </activity>
+                  <activity android:name=".ShizukuActivity" android:exported="false" />
+                  <provider
+                      android:name="rikka.shizuku.ShizukuProvider"
+                      android:authorities="${applicationId}.shizuku"
+                      android:enabled="true"
+                      android:exported="true"
+                      android:multiprocess="false"
+                      android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
                   <service
                       android:name=".BoostService"
                       android:exported="true"
@@ -92,7 +164,9 @@ jobs:
           cat > app/src/main/res/xml/swipe_service.xml <<'EOF'
           <accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
               android:accessibilityFeedbackType="feedbackGeneric"
+              android:accessibilityFlags="flagRequestFilterKeyEvents"
               android:canPerformGestures="true"
+              android:canRequestFilterKeyEvents="true"
               android:description="@string/svc_desc" />
           EOF
 
@@ -100,7 +174,7 @@ jobs:
           <resources>
               <string name="app_name">滑動放大器</string>
               <string name="tile_name">滑動放大</string>
-              <string name="svc_desc">在範圍內輕輕一滑，就會送出放大的滑動；點一下和長按會轉給下面的 App。不會讀取畫面內容。</string>
+              <string name="svc_desc">在範圍內輕輕一滑，就會送出放大的滑動；點一下和長按會轉給下面的 App。同時按音量上和下可暫停。不會讀取畫面內容。</string>
           </resources>
           EOF
 
@@ -152,7 +226,10 @@ jobs:
           import android.graphics.Color
           import android.graphics.Path
           import android.graphics.PixelFormat
+          import android.os.Handler
+          import android.os.Looper
           import android.view.Gravity
+          import android.view.KeyEvent
           import android.view.MotionEvent
           import android.view.View
           import android.view.WindowManager
@@ -163,9 +240,20 @@ jobs:
           class BoostService : AccessibilityService() {
               private lateinit var wm: WindowManager
               private lateinit var sp: SharedPreferences
+              private val main = Handler(Looper.getMainLooper())
               private var strip: View? = null
+              private var params: WindowManager.LayoutParams? = null
+              private var injecting = false
+              private var seq = 0
+              private var fails = 0
+              private var volUp = false
+              private var volDown = false
+              private var chord = false
               private val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
-                  if (key != "gain") addStrip()
+                  when (key) {
+                      "on", "wp", "hp", "show", "left" -> addStrip()
+                      else -> {}
+                  }
               }
 
               override fun onServiceConnected() {
@@ -178,23 +266,57 @@ jobs:
               override fun onAccessibilityEvent(event: AccessibilityEvent?) {}
               override fun onInterrupt() {}
 
+              override fun onKeyEvent(event: KeyEvent?): Boolean {
+                  val e = event ?: return false
+                  val isDown = e.action == KeyEvent.ACTION_DOWN
+                  when (e.keyCode) {
+                      KeyEvent.KEYCODE_VOLUME_UP -> volUp = isDown
+                      KeyEvent.KEYCODE_VOLUME_DOWN -> volDown = isDown
+                      else -> return false
+                  }
+                  if (volUp && volDown) {
+                      if (!chord) {
+                          chord = true
+                          sp.edit().putBoolean("on", !sp.getBoolean("on", true)).apply()
+                      }
+                  } else if (!volUp && !volDown) {
+                      chord = false
+                  }
+                  return false
+              }
+
               override fun onUnbind(intent: Intent?): Boolean {
+                  main.removeCallbacksAndMessages(null)
                   if (::sp.isInitialized) sp.unregisterOnSharedPreferenceChangeListener(listener)
                   removeStrip()
                   return super.onUnbind(intent)
               }
 
+              private fun inc(k: String) {
+                  sp.edit().putInt(k, sp.getInt(k, 0) + 1).apply()
+              }
+
               private fun removeStrip() {
                   strip?.let { runCatching { wm.removeView(it) } }
                   strip = null
+                  params = null
+                  injecting = false
+              }
+
+              private fun touchable(on: Boolean) {
+                  val v = strip ?: return
+                  val p = params ?: return
+                  val f = WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
+                  p.flags = if (on) (p.flags and f.inv()) else (p.flags or f)
+                  runCatching { wm.updateViewLayout(v, p) }
               }
 
               private fun addStrip() {
                   removeStrip()
                   if (!sp.getBoolean("on", true)) return
                   val dm = resources.displayMetrics
-                  val wp = sp.getInt("wp", 40)
-                  val hp = sp.getInt("hp", 70)
+                  val wp = sp.getInt("wp", 30)
+                  val hp = sp.getInt("hp", 60)
                   val v = View(this)
                   v.setBackgroundColor(
                       if (sp.getBoolean("show", false)) Color.argb(60, 47, 91, 255) else Color.TRANSPARENT
@@ -203,38 +325,99 @@ jobs:
                   var y0 = 0f
                   var t0 = 0L
                   var multi = false
+                  var active = false
                   v.setOnTouchListener { _, e ->
+                      if (injecting) {
+                          if (e.actionMasked == MotionEvent.ACTION_DOWN && (e.flags and 0x800) != 0) inc("self")
+                          return@setOnTouchListener true
+                      }
                       when (e.actionMasked) {
-                          MotionEvent.ACTION_DOWN -> { x0 = e.rawX; y0 = e.rawY; t0 = e.eventTime; multi = false }
+                          MotionEvent.ACTION_DOWN -> { x0 = e.rawX; y0 = e.rawY; t0 = e.eventTime; multi = false; active = true }
                           MotionEvent.ACTION_POINTER_DOWN -> multi = true
-                          MotionEvent.ACTION_UP -> if (!multi) release(x0, y0, e.rawX, e.rawY, e.eventTime - t0)
+                          MotionEvent.ACTION_UP -> {
+                              if (active && !multi) release(x0, y0, e.rawX, e.rawY, e.eventTime - t0)
+                              active = false
+                          }
+                          MotionEvent.ACTION_CANCEL -> active = false
                       }
                       true
                   }
                   val w = if (wp >= 100) WindowManager.LayoutParams.MATCH_PARENT else (dm.widthPixels * wp / 100f).toInt()
-                  val h = if (hp >= 100) WindowManager.LayoutParams.MATCH_PARENT else (dm.heightPixels * hp / 100f).toInt()
-                  val lp = WindowManager.LayoutParams(
-                      w, h,
+                  val hh = if (hp >= 100) WindowManager.LayoutParams.MATCH_PARENT else (dm.heightPixels * hp / 100f).toInt()
+                  val p = WindowManager.LayoutParams(
+                      w, hh,
                       WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
                       WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL,
                       PixelFormat.TRANSLUCENT
                   )
-                  lp.gravity = (if (sp.getBoolean("left", false)) Gravity.START else Gravity.END) or Gravity.CENTER_VERTICAL
-                  wm.addView(v, lp)
+                  p.gravity = (if (sp.getBoolean("left", false)) Gravity.START else Gravity.END) or Gravity.CENTER_VERTICAL
+                  wm.addView(v, p)
                   strip = v
+                  params = p
               }
 
               private fun send(path: Path, dur: Long) {
-                  dispatchGesture(
-                      GestureDescription.Builder()
-                          .addStroke(GestureDescription.StrokeDescription(path, 0L, dur))
-                          .build(),
-                      null, null
-                  )
+                  val my = ++seq
+                  injecting = true
+                  touchable(false)
+                  val lag = sp.getInt("lag", 70).toLong()
+                  val g = GestureDescription.Builder()
+                      .addStroke(GestureDescription.StrokeDescription(path, lag, dur))
+                      .build()
+                  val ok = dispatchGesture(g, object : GestureResultCallback() {
+                      override fun onCompleted(gestureDescription: GestureDescription?) {
+                          finish(my, "ok")
+                      }
+                      override fun onCancelled(gestureDescription: GestureDescription?) {
+                          finish(my, "cancel")
+                      }
+                  }, null)
+                  if (!ok) finish(my, "fail")
+                  main.postDelayed({ finish(my, "timeout") }, lag + dur + 1000)
+              }
+
+              private fun finish(my: Int, key: String) {
+                  if (my != seq || !injecting) return
+                  injecting = false
+                  touchable(true)
+                  inc(key)
+                  if (key == "fail") {
+                      fails++
+                      if (fails >= 3) sp.edit().putBoolean("on", false).apply()
+                  } else {
+                      fails = 0
+                  }
               }
 
               private fun release(x0: Float, y0: Float, x1: Float, y1: Float, ms: Long) {
                   val slop = 10 * resources.displayMetrics.density
+                  val dx = x1 - x0
+                  val dy = y0 - y1
+                  when {
+                      abs(dx) < slop && abs(dy) < slop -> {
+                          val p = Path()
+                          p.moveTo(x1, y1)
+                          send(p, if (ms > 350) 700L else 60L)
+                      }
+                      abs(dy) >= abs(dx) -> boost(x0, y0, dy, ms)
+                      else -> {
+                          val p = Path()
+                          p.moveTo(x0, y0)
+                          p.lineTo(x1, y1)
+                          send(p, ms.coerceIn(30L, 400L))
+                      }
+                  }
+              }
+
+              private fun boost(x: Float, y: Float, dy: Float, ms: Long) {
+                  val dm = resources.displayMetrics
+                  val gain = sp.getInt("gain", 8)
+                  val hgt = dm.heightPixels.toFloat()
+                  val dist = min(abs(dy) * gain, hgt * 0.7f)
+                  val sign = if (dy > 0) 1f else -1f
+                  val m = 24 * dm.density
+                  val cy = y.coerceIn(dist / 2 + m, hgt - dist / 2 - m)
+  isplayMetrics.density
                   val dx = x1 - x0
                   val dy = y0 - y1
                   when {
